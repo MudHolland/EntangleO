@@ -16,7 +16,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
           The EntangleO Pioneers Release introduces the foundation of this execution platform to its
           first commercial users.
         </p>
-        <p class="mt-4 text-sm text-secondary-foreground">One architecture. Multiple possibilities.</p>
+        <p class="mt-4 text-sm text-secondary-foreground">One architecture. Infinite possibilities.</p>
         <div class="mt-8">
           <app-interest-form />
         </div>

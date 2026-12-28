@@ -1,7 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 import { IconComponent } from './icon.component';
-
-const STORAGE_KEY = 'entangleo-pioneers-interest';
 
 @Component({
   selector: 'app-interest-form',
@@ -29,7 +28,7 @@ const STORAGE_KEY = 'entangleo-pioneers-interest';
             />
           </label>
           <label class="block text-xs text-muted-foreground">
-            Work email
+            Email
             <input
               class="interest-field mt-1.5"
               type="email"
@@ -41,22 +40,34 @@ const STORAGE_KEY = 'entangleo-pioneers-interest';
             />
           </label>
         </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block text-xs text-muted-foreground">
+            I am a
+            <select
+              class="interest-field mt-1.5"
+              name="role"
+              [value]="role()"
+              (change)="role.set(readValue($event))"
+            >
+              <option value="developer">Developer</option>
+              <option value="architect">Architect</option>
+              <option value="business">Business / operations</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label class="block text-xs text-muted-foreground">
+            Company Name
+            <input
+              class="interest-field mt-1.5"
+              name="company"
+              autocomplete="organization"
+              [value]="company()"
+              (input)="company.set(readValue($event))"
+            />
+          </label>
+        </div>
         <label class="block text-xs text-muted-foreground">
-          I am a
-          <select
-            class="interest-field mt-1.5"
-            name="role"
-            [value]="role()"
-            (change)="role.set(readValue($event))"
-          >
-            <option value="developer">Developer</option>
-            <option value="architect">Architect</option>
-            <option value="business">Business / operations</option>
-            <option value="other">Other</option>
-          </select>
-        </label>
-        <label class="block text-xs text-muted-foreground">
-          What would you like to execute or investigate?
+          How would you like to start using EntangleO for your project?
           <textarea
             class="interest-field mt-1.5 min-h-24"
             name="note"
@@ -64,8 +75,20 @@ const STORAGE_KEY = 'entangleo-pioneers-interest';
             (input)="note.set(readValue($event))"
           ></textarea>
         </label>
-        <button type="submit" class="primary-cta mt-2 justify-self-center">
-          Register your interest
+        <input
+          class="interest-honeypot"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          name="website"
+          [value]="website()"
+          (input)="website.set(readValue($event))"
+        />
+        @if (error()) {
+          <p class="text-center text-sm text-red-400">{{ error() }}</p>
+        }
+        <button type="submit" class="primary-cta mt-2 justify-self-center" [disabled]="sending()">
+          {{ sending() ? 'Sending…' : 'Register your interest' }}
           <app-icon name="arrow-up-right" [size]="16" />
         </button>
       </form>
@@ -73,11 +96,17 @@ const STORAGE_KEY = 'entangleo-pioneers-interest';
   `,
 })
 export class InterestFormComponent {
+  private readonly http = inject(HttpClient);
+
   readonly name = signal('');
   readonly email = signal('');
   readonly role = signal('developer');
+  readonly company = signal('');
   readonly note = signal('');
-  readonly submitted = signal(this.alreadyRegistered());
+  readonly website = signal('');
+  readonly sending = signal(false);
+  readonly submitted = signal(false);
+  readonly error = signal('');
 
   readValue(event: Event): string {
     return (event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
@@ -89,29 +118,27 @@ export class InterestFormComponent {
       name: this.name().trim(),
       email: this.email().trim(),
       role: this.role(),
+      company: this.company().trim(),
       note: this.note().trim(),
-      submittedAt: new Date().toISOString(),
+      website: this.website().trim(),
     };
 
-    if (!entry.name || !entry.email) {
+    if (!entry.name || !entry.email || this.sending()) {
       return;
     }
 
-    const existing = this.readEntries();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...existing, entry]));
-    this.submitted.set(true);
-  }
+    this.sending.set(true);
+    this.error.set('');
 
-  private alreadyRegistered(): boolean {
-    return this.readEntries().length > 0;
-  }
-
-  private readEntries(): unknown[] {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as unknown[]) : [];
-    } catch {
-      return [];
-    }
+    this.http.post<{ ok: boolean }>('/api/register-interest.php', entry).subscribe({
+      next: () => {
+        this.sending.set(false);
+        this.submitted.set(true);
+      },
+      error: () => {
+        this.sending.set(false);
+        this.error.set('Could not send your registration. Please try again or email info@entangleo.com.');
+      },
+    });
   }
 }

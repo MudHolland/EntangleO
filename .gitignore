@@ -40,3 +40,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Hostinger mailbox credentials. Keep this file outside the web root.
+mail-config.php
+/server/mail-config.php

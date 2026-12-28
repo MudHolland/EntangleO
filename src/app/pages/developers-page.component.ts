@@ -1,31 +1,15 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { ExecutionTimelineComponent } from '../sections/execution-timeline.component';
 import { IconComponent } from '../shared/icon.component';
-import { BrandLogoComponent } from '../shared/brand-logo.component';
 import { InterestFormComponent } from '../shared/interest-form.component';
+import { SiteNavComponent } from '../shared/site-nav.component';
 
 @Component({
   selector: 'app-developers-page',
-  imports: [RouterLink, IconComponent, ExecutionTimelineComponent, InterestFormComponent, BrandLogoComponent],
+  imports: [IconComponent, ExecutionTimelineComponent, InterestFormComponent, SiteNavComponent],
   template: `
     <div id="top" class="min-h-screen">
-      <header class="border-b border-border bg-background/90">
-        <nav
-          aria-label="Developer navigation"
-          class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
-        >
-          <a routerLink="/" class="inline-flex" aria-label="EntangleO home">
-            <app-brand-logo size="sm" />
-          </a>
-          <div class="flex gap-5 text-xs text-muted-foreground sm:gap-8">
-            <a href="#connect" class="nav-link">Connect</a>
-            <a href="#observe" class="nav-link hidden sm:inline">Observe</a>
-            <a routerLink="/overview" class="nav-link hidden sm:inline">Overview</a>
-            <a href="#register" class="nav-link text-foreground">Pioneers Release</a>
-          </div>
-        </nav>
-      </header>
+      <app-site-nav page="developers" />
 
       <main>
         <section class="mesh-gradient relative overflow-hidden pb-16 pt-16 sm:pt-20">
@@ -69,7 +53,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
               </p>
             </article>
             <article class="rounded-xl border border-border bg-card p-6">
-              <p class="eyebrow mb-3">You get</p>
+              <p class="eyebrow mb-3">It offers</p>
               <h2 class="text-xl font-semibold">Connect. Execute. Preserve. Investigate.</h2>
               <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
                 One architecture for live operations and historical investigation, including work
@@ -82,7 +66,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
         <section id="connect" class="section-space border-t border-border">
           <div class="mx-auto max-w-6xl px-5 sm:px-8">
             <p class="eyebrow mb-4">EO SDK · Connect</p>
-            <h2 class="section-title mb-4">Four ways to talk to the engine.</h2>
+            <h2 class="section-title mb-4">4 ways of communication through one system.</h2>
             <p class="mb-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Applications and services connect through a simple developer interface and interact in
               four patterns. EO Core runs the work. Your code stays yours.
@@ -134,7 +118,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
               Execution observations can be recorded beyond the lifetime of the operation. DevTools
               lets you explore live and historical execution, identify unusual activity and inspect
               individual operations. The newest communication enters at 0:00 and moves left as it
-              becomes history. Dot size shows volume.
+              becomes history.
             </p>
             <app-execution-timeline />
             <div class="mt-10 grid gap-4 md:grid-cols-2">
@@ -171,6 +155,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
               Register interest if you want to evaluate EO with your own applications, services or
               agents.
             </p>
+            <p class="mt-3 text-sm text-secondary-foreground">One architecture. Infinite possibilities.</p>
             <div class="mt-8">
               <app-interest-form />
             </div>

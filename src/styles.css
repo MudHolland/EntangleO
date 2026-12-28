@@ -124,6 +124,11 @@ a:focus-visible {
   filter: brightness(1.1);
 }
 
+.primary-cta:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .primary-cta:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
@@ -155,6 +160,23 @@ a:focus-visible {
 
 .nav-link:hover {
   color: hsl(var(--primary));
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background-color: hsl(var(--primary));
+  padding: 0.5rem 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: hsl(var(--primary-foreground));
+}
+
+.nav-cta:hover {
+  filter: brightness(1.1);
 }
 
 .brand-logo {
@@ -237,9 +259,12 @@ a:focus-visible {
 
 .execution-dot {
   position: absolute;
+  height: 6px;
+  width: 6px;
   border-radius: 9999px;
   background-color: currentColor;
   box-shadow: 0 0 8px currentColor;
+  opacity: 0.9;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -267,6 +292,14 @@ a:focus-visible {
 .interest-field:focus {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
+}
+
+.interest-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .timeline-request,

@@ -1,38 +1,22 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { ExecutionTimelineComponent } from '../sections/execution-timeline.component';
 import { PlatformComponent } from '../sections/platform.component';
 import { IconComponent } from '../shared/icon.component';
-import { BrandLogoComponent } from '../shared/brand-logo.component';
 import { InterestFormComponent } from '../shared/interest-form.component';
+import { SiteNavComponent } from '../shared/site-nav.component';
 
 @Component({
   selector: 'app-splash-page',
   imports: [
-    RouterLink,
     IconComponent,
     ExecutionTimelineComponent,
     PlatformComponent,
     InterestFormComponent,
-    BrandLogoComponent,
+    SiteNavComponent,
   ],
   template: `
     <div id="top" class="min-h-screen">
-      <header class="border-b border-border bg-background/90">
-        <nav
-          aria-label="Splash navigation"
-          class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8"
-        >
-          <a routerLink="/" aria-label="EntangleO home" class="inline-flex">
-            <app-brand-logo size="sm" />
-          </a>
-          <div class="flex items-center gap-5 text-xs text-muted-foreground">
-            <a routerLink="/developers" class="nav-link hidden sm:inline">Developers</a>
-            <a routerLink="/overview" class="nav-link hidden sm:inline">Overview</a>
-            <a href="#register" class="font-semibold tracking-tight text-foreground">EntangleO</a>
-          </div>
-        </nav>
-      </header>
+      <app-site-nav page="home" />
 
       <p
         class="border-b border-border bg-secondary/50 px-5 py-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
@@ -96,7 +80,7 @@ import { InterestFormComponent } from '../shared/interest-form.component';
             <p class="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
               See what EntangleO can do, then register interest for the first commercial release.
             </p>
-            <p class="mt-3 text-sm text-secondary-foreground">One architecture. Multiple possibilities.</p>
+            <p class="mt-3 text-sm text-secondary-foreground">One architecture. Infinite possibilities.</p>
             <div class="mt-8">
               <app-interest-form />
             </div>

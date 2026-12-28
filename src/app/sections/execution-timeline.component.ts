@@ -14,17 +14,13 @@ interface TimelineEvent {
   id: number;
   lane: LaneId;
   bornAt: number;
-  size: number;
   top: number;
-  payload: number;
 }
 
 interface RenderedEvent {
   id: number;
   left: string;
   top: string;
-  size: string;
-  opacity: string;
 }
 
 interface TimelineLane {
@@ -76,9 +72,6 @@ const AXIS = ['-1:00', '-0:45', '-0:30', '-0:15', '0:00'];
                   class="execution-dot"
                   [style.left]="event.left"
                   [style.top]="event.top"
-                  [style.width]="event.size"
-                  [style.height]="event.size"
-                  [style.opacity]="event.opacity"
                 ></span>
               }
             </div>
@@ -96,7 +89,7 @@ const AXIS = ['-1:00', '-0:45', '-0:30', '-0:15', '0:00'];
         class="flex flex-wrap justify-between gap-2 border-t border-border px-5 py-3 font-mono text-[10px] text-muted-foreground"
       >
         <span>PAST ← NOW · FOUR INTERACTION PATTERNS</span>
-        <span>Dot size shows communication volume — illustrative</span>
+        <span>Illustrative visualization — not live data</span>
       </div>
     </div>
   `,
@@ -146,8 +139,6 @@ export class ExecutionTimelineComponent implements OnInit {
         id: event.id,
         left: `${Math.min(98, Math.max(2, freshness * 100)).toFixed(2)}%`,
         top: `${event.top}%`,
-        size: `${event.size}px`,
-        opacity: (0.28 + event.payload * 0.42 + freshness * 0.3).toFixed(2),
       });
     }
 
@@ -253,27 +244,11 @@ export class ExecutionTimelineComponent implements OnInit {
   }
 
   private createEvent(lane: LaneId, bornAt: number): TimelineEvent {
-    const payload = this.payloadFor(lane);
     return {
       id: this.nextId++,
       lane,
       bornAt,
-      payload,
-      size: 4 + payload * 8,
       top: 22 + Math.random() * 56,
     };
-  }
-
-  private payloadFor(lane: LaneId): number {
-    switch (lane) {
-      case 'request':
-        return 0.35 + Math.random() * 0.65;
-      case 'stream':
-        return 0.15 + Math.random() * 0.45;
-      case 'channel':
-        return 0.25 + Math.random() * 0.6;
-      case 'action':
-        return 0.2 + Math.random() * 0.8;
-    }
   }
 }
